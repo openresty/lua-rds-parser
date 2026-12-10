@@ -43,7 +43,7 @@ __DATA__
 "\x{03}\x{00}\x{00}\x{00}".  # field len
 "bob".  # field data
 "\x{00}"  # row list terminator
---- out
+--- json
 {"errcode":0,"resultset":[{"id":2,"name":null},{"id":3,"name":"bob"}]}
 
 
@@ -60,7 +60,7 @@ __DATA__
 "\x{00}\x{00}\x{00}\x{00}\x{00}\x{00}\x{00}\x{00}".  # rows affected
 "\x{00}\x{00}\x{00}\x{00}\x{00}\x{00}\x{00}\x{00}".  # insert id
 "\x{00}\x{00}"  # col count
---- out
+--- json
 {"errstr":"Rows matched: 1  Changed: 0  Warnings: 0","errcode":0}
 
 
@@ -86,7 +86,7 @@ __DATA__
 "\x{04}\x{00}".  # col name len
 "name".  # col name data
 "\x{00}"  # row list terminator
---- out
+--- json
 {"errcode":0,"resultset":{}}
 
 
@@ -103,6 +103,6 @@ __DATA__
 "\x{03}\x{00}\x{00}\x{00}\x{00}\x{00}\x{00}\x{00}".  # rows affected
 "\x{10}\x{01}\x{00}\x{00}\x{00}\x{00}\x{00}\x{00}".  # insert id
 "\x{00}\x{00}"  # col count
---- out
+--- json
 {"affected_rows":3,"errstr":"Rows matched: 1  Changed: 0  Warnings: 0","errcode":0,"insert_id":272}
 

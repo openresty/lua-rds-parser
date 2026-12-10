@@ -3,6 +3,7 @@ package t::RdsParser;
 use Test::Base -Base;
 use IPC::Run3;
 use Cwd;
+use JSON::PP qw(decode_json);
 
 use Test::LongString;
 
@@ -72,6 +73,10 @@ _EOC_
         is $err, $block->err, "$name - err expected";
     } elsif ($?) {
         die "Failed to execute --- lua for test $name: $err\n";
+
+    } elsif (defined $block->json) {
+        is_deeply decode_json($res), decode_json($block->json),
+            "$name - JSON output ok";
 
     } else {
         #is $res, $block->out, "$name - output ok";
